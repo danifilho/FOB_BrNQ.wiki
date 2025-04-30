@@ -1,3 +1,4 @@
+* [Conda environment setup](https://github.com/SantosRAC/analysis_sorghum_paired_rnaseq_microbiome/wiki/Transcriptomic-analyses)
 environment.yaml
 name: quinone_docking
 channels: [conda-forge, bioconda, defaults]
