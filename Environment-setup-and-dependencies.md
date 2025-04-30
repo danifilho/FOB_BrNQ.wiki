@@ -10,3 +10,10 @@ dependencies:
   - plip
 
 conda activate quinone_docking  
+
+conda config --prepend channels conda-forge
+conda config --prepend channels bioconda
+
+# now create the Py2 env with MGLTools
+conda create -n adt_py2 python=2.7 mgltools
+
