@@ -7,3 +7,13 @@ NAD(P)H:quinone oxidoreductase-1 | 2F1O | DTC (dicoumarol)
 Apoptosis-Inducing Factor | 3GD4 | NADH
 
 </div></div>
+
+2 Generate 3-D geometries & minimise
+bash
+Copiar
+Editar
+# ➊ convert SMILES → 3-D SDF, ➋ MMFF94 optimisation (10 000 steps)
+while read id smi; do
+  echo "$smi" | obabel -i smi -o sdf --gen3d -O 3d/${id}_raw.sdf
+  obabel 3d/${id}_raw.sdf -O 3d/${id}_opt.sdf --minimize --steps 10000 --ff MMFF94
+done < <(tail -n +2 smiles/ligands.smi)
